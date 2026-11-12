@@ -46,4 +46,4 @@ responsividade, SEO, acessibilidade, checklist de testes e pendências).
 
 - Gerar as imagens em `assets/img/` (ver acima).
 - Preencher IDs de rastreamento em `ON_TRACKING` (`assets/js/main.js`) para ativar GTM/GA4/Ads.
-- Links legais do footer (`href="#"`) aguardam páginas de destino reais.
+- Páginas legais em `lgpd/index.html` e `politica-de-privacidade/index.html` com texto de exemplo; substituir pelo conteúdo definitivo da empresa (trecho entre os comentários "CONTEÚDO EDITÁVEL").

@@ -145,17 +145,34 @@
       var track = mq.querySelector("[data-track]");
       if (!track || !track.children.length) return;
       if (reduce) return;
-      [].slice.call(track.children).forEach(function (c) {
-        var k = c.cloneNode(true);
-        k.setAttribute("aria-hidden", "true");
-        track.appendChild(k);
-      });
-      function setSpeed() {
-        var half = track.scrollWidth / 2;
-        if (half > 0) mq.style.setProperty("--dur", Math.max(30, half / 40) + "s");
+      var originals = [].slice.call(track.children);
+      var SPEED = 40; // px por segundo (velocidade constante)
+      var copies = 0;
+      function build() {
+        // Largura de uma sequência completa (7 logos + margens)
+        var setW = originals.reduce(function (s, c) {
+          var cs = window.getComputedStyle(c);
+          return s + c.offsetWidth + (parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0);
+        }, 0);
+        if (setW <= 0) return;
+        // Sequências extras: cobrem a tela inteira + 1 para o salto do loop ficar invisível
+        var needed = Math.ceil(mq.clientWidth / setW) + 1;
+        while (copies < needed) {
+          originals.forEach(function (c) {
+            var k = c.cloneNode(true);
+            k.setAttribute("aria-hidden", "true");
+            track.appendChild(k);
+          });
+          copies++;
+        }
+        mq.style.setProperty("--shift", setW + "px");
+        mq.style.setProperty("--dur", (setW / SPEED) + "s");
       }
-      setSpeed();
-      window.addEventListener("resize", setSpeed);
+      build();
+      var rt;
+      window.addEventListener("resize", function () {
+        clearTimeout(rt); rt = setTimeout(build, 150);
+      });
       mq.classList.add("is-looping");
       var t;
       mq.addEventListener("touchstart", function () {
