@@ -197,3 +197,8 @@ details p{padding:0 22px 22px;color:var(--soft);font-size:15.5px;line-height:1.7
 .legal .back{display:inline-block;margin-bottom:24px;color:var(--tealD);font-weight:600;text-decoration:none;font-size:14.5px}
 .legal .back:hover{text-decoration:underline}
 .top .brand{text-decoration:none}
+.legal h2{font-size:clamp(19px,4vw,23px);font-weight:700;letter-spacing:-.02em;margin:32px 0 10px;color:var(--navy)}
+.legal .upd{font-size:13.5px;margin-bottom:8px}
+.legal ul{margin:0 0 16px;padding-left:22px;list-style:disc;color:var(--soft);font-size:17px}
+.legal li{margin-bottom:6px}
+.legal strong{color:var(--text)}
